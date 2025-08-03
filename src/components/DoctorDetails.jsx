@@ -24,9 +24,11 @@ const DoctorDetails = () => {
             <p className={doctor.availability ? "text-green-500 text-2xl" : "text-red-500 text-2xl"}>
                 {doctor.availability ? "Available" : "Unavailable"}
             </p>
-            <button type="button" className="mt-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-800" onClick={onHandleAppointment}>
-                Book Appointment
-            </button>
+            {doctor.availability && (
+                <button type="button" className="mt-4 bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-800" onClick={onHandleAppointment}>
+                    Book Appointment
+                </button>
+            )}
         </div>
     )
 }
